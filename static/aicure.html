@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Doctors - Your Personal Health Companion</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #2a9d8f;
+            --secondary: #264653;
+            --accent: #e9c46a;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --danger: #e76f51;
+            --success: #2a9d8f;
+            --mental-health: #8e44ad; /* New color for mental health feature */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 0.5rem 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .btn:hover {
+            background: #21867a;
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-mental {
+            background: var(--mental-health);
+        }
+        
+        .btn-mental:hover {
+            background: #7d3c98;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        /* Authentication Forms */
+        .auth-container {
+            max-width: 500px;
+            margin: 3rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .auth-container h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        /* Dashboard Styles */
+        .dashboard {
+            padding: 2rem 0;
+        }
+        
+        .welcome-banner {
+            background: var(--secondary);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        
+        .welcome-banner h2 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .quick-action {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quick-action:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .quick-action i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Health Tools */
+        .health-tools {
+            margin-top: 3rem;
+        }
+        
+        .tool-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tool-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+        
+        /* Chatbot Styles */
+        .chat-container {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-header {
+            background: var(--secondary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f9f9f9;
+        }
+        
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem 1rem;
+            border-radius: 18px;
+            max-width: 80%;
+        }
+        
+        .user-message {
+            background: var(--primary);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 5px;
+        }
+        
+        .bot-message {
+            background: white;
+            border: 1px solid #ddd;
+            margin-right: auto;
+            border-bottom-left-radius: 5px;
+        }
+        
+        .chat-input {
+            display: flex;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #ddd;
+        }
+        
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        
+        .chat-input button {
+            padding: 0 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+        }
+        
+        /* Doctor Recommendations */
+        .doctor-list {
+            margin-top: 2rem;
+        }
+        
+        .doctor-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+        }
+        
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #eee;
+            margin-right: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .doctor-info {
+            flex: 1;
+        }
+        
+        .doctor-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doctor-specialty {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        
+        .doctor-distance {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .doctor-actions {
+            margin-left: 1rem;
+        }
+        
+        /* Review Styles */
+        .review-card {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .review-user {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #eee;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+        
+        .review-info h4 {
+            margin-bottom: 0.2rem;
+        }
+        
+        .review-rating {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        .review-date {
+            color: #999;
+            font-size: 0.8rem;
+        }
+
+        /* Mental Health Styles */
+        .mental-health-card {
+            border-left: 4px solid var(--mental-health);
+        }
+        
+        .questionnaire-item {
+            margin-bottom: 1.5rem;
+            padding: 1.5rem;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: var(--secondary);
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .option-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.8rem;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .option-label:hover {
+            background: #f0f0f0;
+        }
+        
+        .option-label.selected {
+            background: var(--mental-health);
+            color: white;
+            border-color: var(--mental-health);
+        }
+        
+        .option-value {
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            font-size: 1.5rem; /* For emojis */
+        }
+        
+        .option-text {
+            font-size: 0.8rem;
+        }
+        
+        .mental-health-result {
+            background: linear-gradient(135deg, #8e44ad, #6c5ce7);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .result-score {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .result-category {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 5px;
+            margin: 1.5rem 0;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .mental-history-chart {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+        
+        .chart-container {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 1rem;
+        }
+        
+        .chart-bar {
+            flex: 1;
+            background: var(--mental-health);
+            border-radius: 5px 5px 0 0;
+            position: relative;
+            max-width: 60px;
+        }
+        
+        .chart-label {
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 1rem;
+            }
+            
+            .nav-links li {
+                margin-left: 1rem;
+                margin-right: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .doctor-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doctor-avatar {
+                margin-right: 0;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Hello <span>Doctors</span></a>
+                <ul class="nav-links" id="navLinks">
+                    <!-- Dynamically populated based on auth state -->
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="mainContent">
+        <!-- Content will be dynamically loaded here -->
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--secondary); color: white; padding: 2rem 0; text-align: center; margin-top: 3rem;">
+        <div class="container">
+            <p>&copy; 2023 Hello Doctors. All rights reserved.</p>
+            <div style="margin-top: 1rem;">
+                <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-facebook"></i></a>
+                <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-twitter"></i></a>
+                <a href="#" style="color: white; margin: 0 10px;"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Database Simulation
+        const db = {
+            users: [
+                {
+                    id: 1,
+                    email: "user@example.com",
+                    password: "password123",
+                    name: "John Doe",
+                    medicalHistory: [],
+                    menstrualData: [],
+                    appointments: [],
+                    mentalHealthAssessments: [] // Added for mental health tracking
+                }
+            ],
+            doctors: [
+                {
+                    id: 1,
+                    name: "Dr. Sarah Smith",
+                    specialty: "Cardiologist",
+                    location: {
+                        address: "123 Medical Center Dr",
+                        city: "New York",
+                        coordinates: [40.7128, -74.0060]
+                    },
+                    rating: 4.8,
+                    reviews: [
+                        {
+                            userId: 1,
+                            rating: 5,
+                            comment: "Excellent doctor! Very knowledgeable and caring.",
+                            date: "2023-05-15"
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    name: "Dr. Michael Johnson",
+                    specialty: "Neurologist",
+                    location: {
+                        address: "456 Health Ave",
+                        city: "Boston",
+                        coordinates: [42.3601, -71.0589]
+                    },
+                    rating: 4.5,
+                    reviews: []
+                },
+                {
+                    id: 3,
+                    name: "Dr. Emily Chen",
+                    specialty: "Psychiatrist",
+                    location: {
+                        address: "789 Wellness St",
+                        city: "San Francisco",
+                        coordinates: [37.7749, -122.4194]
+                    },
+                    rating: 4.9,
+                    reviews: []
+                }
+            ],
+            medications: [
+                { name: "Ibuprofen", condition: "Pain relief", dosage: "200-400mg every 4-6 hours" },
+                { name: "Paracetamol", condition: "Fever", dosage: "500mg every 6 hours" }
+            ],
+            mentalHealthQuestions: [
+                "I feel tense or 'wound up'",
+                "I still enjoy the things I used to enjoy",
+                "I get a sort of frightened feeling as if something awful is about to happen",
+                "I can laugh and see the funny side of things",
+                "Worrying thoughts go through my mind",
+                "I feel cheerful",
+                "I can sit at ease and feel relaxed",
+                "I feel as if I am slowed down",
+                "I get a sort of frightened feeling like 'butterflies' in the stomach",
+                "I have lost interest in my appearance",
+                "I feel restless as if I have to be on the move",
+                "I look forward with enjoyment to things",
+                "I get sudden feelings of panic",
+                "I can enjoy a good book or radio or TV program"
+            ]
+        };
+
+        // App State
+        let currentUser = null;
+        let currentPage = 'home';
+
+        // DOM Elements
+        const mainContent = document.getElementById('mainContent');
+        const navLinks = document.getElementById('navLinks');
+
+        // Initialize the app
+        function init() {
+            checkAuthState();
+            renderPage();
+        }
+
+        // Check authentication state
+        function checkAuthState() {
+            const user = localStorage.getItem('currentUser');
+            if (user) {
+                currentUser = JSON.parse(user);
+                renderNav(true);
+            } else {
+                renderNav(false);
+            }
+        }
+
+        // Render navigation based on auth state
+        function renderNav(isAuthenticated) {
+            navLinks.innerHTML = '';
+            
+            if (isAuthenticated) {
+                navLinks.innerHTML = `
+                    <li><a href="#" onclick="navigate('home')">Home</a></li>
+                    <li><a href="#" onclick="navigate('services')">Services</a></li>
+                    <li><a href="#" onclick="navigate('appointments')">Appointments</a></li>
+                    <li><a href="#" onclick="navigate('reviews')">Reviews</a></li>
+                    <li><button class="btn btn-outline" onclick="logout()">Logout</button></li>
+                `;
+            } else {
+                navLinks.innerHTML = `
+                    <li><a href="#" onclick="navigate('home')">Home</a></li>
+                    <li><a href="#" onclick="navigate('services')">Services</a></li>
+                    <li><a href="#" onclick="navigate('about')">About</a></li>
+                    <li><a href="#" onclick="navigate('login')">Login</a></li>
+                    <li><a href="#" class="btn" onclick="navigate('signup')">Sign Up</a></li>
+                `;
+            }
+        }
+
+        // Navigation function
+        function navigate(page) {
+            currentPage = page;
+            renderPage();
+            window.scrollTo(0, 0);
+        }
+
+        // Render the current page
+        function renderPage() {
+            switch (currentPage) {
+                case 'home':
+                    renderHomePage();
+                    break;
+                case 'login':
+                    renderLoginPage();
+                    break;
+                case 'signup':
+                    renderSignupPage();
+                    break;
+                case 'services':
+                    renderServicesPage();
+                    break;
+                case 'about':
+                    renderAboutPage();
+                    break;
+                case 'dashboard':
+                    renderDashboard();
+                    break;
+                case 'analyzer':
+                    renderAnalyzer();
+                    break;
+                case 'chatbot':
+                    renderChatbot();
+                    break;
+                case 'menses':
+                    renderMensesTracker();
+                    break;
+                case 'mental-health':
+                    renderMentalHealth();
+                    break;
+                case 'appointments':
+                    renderAppointments();
+                    break;
+                case 'reviews':
+                    renderReviews();
+                    break;
+                default:
+                    renderHomePage();
+            }
+        }
+
+        // Page Rendering Functions
+        function renderHomePage() {
+            if (currentUser) {
+                renderDashboard();
+                return;
+            }
+            
+            mainContent.innerHTML = `
+                <section class="hero">
+                    <div class="container">
+                        <h1>Your Personal Health Companion</h1>
+                        <p>Hello Doctors connects you with healthcare professionals and provides smart tools to manage your health anytime, anywhere.</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center;">
+                            <a href="#" class="btn" onclick="navigate('signup')">Get Started</a>
+                            <a href="#" class="btn btn-outline" onclick="navigate('services')">Learn More</a>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="features">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>Why Choose Hello Doctors?</h2>
+                            <p>Our platform offers comprehensive healthcare solutions tailored to your needs</p>
+                        </div>
+                        
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-stethoscope"></i>
+                                </div>
+                                <h3>Smart Health Analyzer</h3>
+                                <p>Upload your medical documents and get instant analysis with treatment recommendations.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h3>AI Health Assistant</h3>
+                                <p>Chat with our intelligent assistant to get personalized health advice and doctor recommendations.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3>Mental Health Analysis</h3>
+                                <p>Assess your mental well-being and get personalized recommendations for improving your mental health.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <h3>Menstrual Tracker</h3>
+                                <p>Track your menstrual cycle and receive personalized suggestions for better cycle management.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderLoginPage() {
+            mainContent.innerHTML = `
+                <div class="auth-container">
+                    <h2>Login to Hello Doctors</h2>
+                    <form id="loginForm" onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="loginEmail">Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="loginPassword">Password</label>
+                            <input type="password" id="loginPassword" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn" style="width: 100%;">Login</button>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <p>Don't have an account? <a href="#" onclick="navigate('signup')">Sign Up</a></p>
+                            <p><a href="#" onclick="alert('Password reset link sent to your email')">Forgot Password?</a></p>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderSignupPage() {
+            mainContent.innerHTML = `
+                <div class="auth-container">
+                    <h2>Create Your Account</h2>
+                    <form id="signupForm" onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label for="signupName">Full Name</label>
+                            <input type="text" id="signupName" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupEmail">Email</label>
+                            <input type="email" id="signupEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupPassword">Password</label>
+                            <input type="password" id="signupPassword" required minlength="6">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="signupConfirm">Confirm Password</label>
+                            <input type="password" id="signupConfirm" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <button type="submit" class="btn" style="width: 100%;">Create Account</button>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <p>Already have an account? <a href="#" onclick="navigate('login')">Login</a></p>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderDashboard() {
+            mainContent.innerHTML = `
+                <section class="dashboard">
+                    <div class="container">
+                        <div class="welcome-banner">
+                            <h2>Welcome back, ${currentUser?.name || 'User'}!</h2>
+                            <p>How can we help you today?</p>
+                        </div>
+                        
+                        <div class="quick-actions">
+                            <div class="quick-action" onclick="navigate('analyzer')">
+                                <i class="fas fa-upload"></i>
+                                <h3>Health Analyzer</h3>
+                                <p>Upload medical documents</p>
+                            </div>
+                            
+                            <div class="quick-action" onclick="navigate('chatbot')">
+                                <i class="fas fa-comment-medical"></i>
+                                <h3>Health Assistant</h3>
+                                <p>Chat with our AI</p>
+                            </div>
+                            
+                            <div class="quick-action" onclick="navigate('mental-health')">
+                                <i class="fas fa-brain"></i>
+                                <h3>Mental Health</h3>
+                                <p>Assess your well-being</p>
+                            </div>
+                            
+                            <div class="quick-action" onclick="navigate('menses')">
+                                <i class="fas fa-calendar-check"></i>
+                                <h3>Cycle Tracker</h3>
+                                <p>Track menstrual health</p>
+                            </div>
+                            
+                            <div class="quick-action" onclick="navigate('appointments')">
+                                <i class="fas fa-calendar-plus"></i>
+                                <h3>Appointments</h3>
+                                <p>Book with doctors</p>
+                            </div>
+                        </div>
+                        
+                        <div class="health-tools">
+                            <h2 class="section-title">Your Health Tools</h2>
+                            
+                            <div class="tool-card">
+                                <h3><i class="fas fa-heartbeat"></i> Health Analyzer</h3>
+                                <p>Upload your medical documents (reports, scans, prescriptions) and get instant analysis with treatment recommendations.</p>
+                                <button class="btn" onclick="navigate('analyzer')">Try Analyzer</button>
+                            </div>
+                            
+                            <div class="tool-card">
+                                <h3><i class="fas fa-robot"></i> AI Health Assistant</h3>
+                                <p>Describe your symptoms and our intelligent assistant will provide guidance and recommend nearby specialists.</p>
+                                <button class="btn" onclick="navigate('chatbot')">Chat Now</button>
+                            </div>
+                            
+                            <div class="tool-card mental-health-card">
+                                <h3><i class="fas fa-brain"></i> Mental Health Analysis</h3>
+                                <p>Complete our mental health assessment to understand your emotional well-being and get personalized recommendations.</p>
+                                <button class="btn btn-mental" onclick="navigate('mental-health')">Assess Now</button>
+                            </div>
+                            
+                            <div class="tool-card">
+                                <h3><i class="fas fa-female"></i> Menstrual Tracker</h3>
+                                <p>Track your cycle, symptoms, and moods to get personalized health recommendations.</p>
+                                <button class="btn" onclick="navigate('menses')">Track Cycle</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        // Authentication Functions
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Find user in database
+            const user = db.users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                renderNav(true);
+                navigate('dashboard');
+            } else {
+                alert('Invalid email or password. Try: user@example.com / password123');
+            }
+        }
+
+        function handleSignup(e) {
+            e.preventDefault();
+            const name = document.getElementById('signupName').value;
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirm').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match');
+                return;
+            }
+            
+            // Check if user already exists
+            if (db.users.some(u => u.email === email)) {
+                alert('User with this email already exists');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: db.users.length + 1,
+                email,
+                password,
+                name,
+                medicalHistory: [],
+                menstrualData: [],
+                appointments: [],
+                mentalHealthAssessments: []
+            };
+            
+            db.users.push(newUser);
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            renderNav(true);
+            navigate('dashboard');
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            renderNav(false);
+            navigate('home');
+        }
+
+        function updateLocalStorage() {
+            if (currentUser) {
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            }
+        }
+
+        function renderMentalHealth() {
+            mainContent.innerHTML = `
+                <section class="dashboard">
+                    <div class="container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Mental Health Assessment</h2>
+                            <button class="btn btn-outline" onclick="navigate('dashboard')"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h3><i class="fas fa-brain"></i> How Are You Feeling?</h3>
+                            <p>This assessment will help you understand your current mental well-being. Answer honestly based on how you've been feeling over the past two weeks.</p>
+                            
+                            <div id="mentalHealthForm" style="margin-top: 2rem;">
+                                ${renderMentalHealthQuestions()}
+                                
+                                <div style="margin-top: 2rem;">
+                                    <button class="btn btn-mental" onclick="calculateMentalHealthScore()" style="width: 100%;">
+                                        <i class="fas fa-calculator"></i> Get Results
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div id="mentalHealthResults" style="display: none;">
+                                <!-- Results will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card" style="margin-top: 2rem;">
+                            <h3><i class="fas fa-chart-line"></i> Your Mental Health History</h3>
+                            <div id="mentalHealthHistory">
+                                ${renderMentalHealthHistory()}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+            
+            // Add event listeners to options
+            document.querySelectorAll('.option-label').forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    const siblings = this.parentNode.querySelectorAll('.option-label');
+                    siblings.forEach(sib => sib.classList.remove('selected'));
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                    
+                    // Set the value to the hidden input
+                    const questionId = this.getAttribute('data-question');
+                    const value = this.getAttribute('data-value');
+                    document.getElementById(`question-${questionId}`).value = value;
+                });
+            });
+        }
+
+        function renderMentalHealthQuestions() {
+            let html = '';
+            db.mentalHealthQuestions.forEach((question, index) => {
+                const questionId = index + 1;
+                const isPositive = [2, 4, 6, 7, 11, 12, 14].includes(questionId); // Positive questions (reverse scored)
+                
+                html += `
+                    <div class="questionnaire-item">
+                        <div class="question-text">${question}</div>
+                        <input type="hidden" id="question-${questionId}" name="question-${questionId}" value="">
+                        <div class="options-grid">
+                            <label class="option-label" data-question="${questionId}" data-value="${isPositive ? 4 : 0}">
+                                <span class="option-value">${isPositive ? '😢' : '😊'}</span>
+                                <span class="option-text">${isPositive ? 'Never' : 'Always'}</span>
+                            </label>
+                            <label class="option-label" data-question="${questionId}" data-value="${isPositive ? 3 : 1}">
+                                <span class="option-value">${isPositive ? '😟' : '🙂'}</span>
+                                <span class="option-text">${isPositive ? 'Rarely' : 'Often'}</span>
+                            </label>
+                            <label class="option-label" data-question="${questionId}" data-value="${isPositive ? 2 : 2}">
+                                <span class="option-value">😐</span>
+                                <span class="option-text">Sometimes</span>
+                            </label>
+                            <label class="option-label" data-question="${questionId}" data-value="${isPositive ? 1 : 3}">
+                                <span class="option-value">${isPositive ? '🙂' : '😟'}</span>
+                                <span class="option-text">${isPositive ? 'Often' : 'Rarely'}</span>
+                            </label>
+                            <label class="option-label" data-question="${questionId}" data-value="${isPositive ? 0 : 4}">
+                                <span class="option-value">${isPositive ? '😊' : '😢'}</span>
+                                <span class="option-text">${isPositive ? 'Always' : 'Never'}</span>
+                            </label>
+                        </div>
+                    </div>
+                `;
+            });
+            return html;
+        }
+
+        function calculateMentalHealthScore() {
+            let totalScore = 0;
+            let allAnswered = true;
+            
+            // Calculate score
+            for (let i = 1; i <= db.mentalHealthQuestions.length; i++) {
+                const value = document.getElementById(`question-${i}`).value;
+                if (value === "") {
+                    allAnswered = false;
+                    break;
+                }
+                totalScore += parseInt(value);
+            }
+            
+            if (!allAnswered) {
+                alert("Please answer all questions before submitting.");
+                return;
+            }
+            
+            // Determine category based on validated HADS scoring
+            let category, description, recommendations;
+            
+            if (totalScore <= 7) {
+                category = "Normal";
+                description = "You're showing minimal signs of psychological distress. Your mental wellbeing appears to be in a good state.";
+                recommendations = [
+                    "Continue practicing self-care activities",
+                    "Maintain social connections",
+                    "Engage in regular physical activity",
+                    "Practice mindfulness or meditation to maintain good mental health"
+                ];
+            } else if (totalScore <= 10) {
+                category = "Mild Distress";
+                description = "You're experiencing some mild symptoms that may be affecting your well-being. These are common and manageable.";
+                recommendations = [
+                    "Increase physical activity to boost mood",
+                    "Practice relaxation techniques daily",
+                    "Connect with friends or family regularly",
+                    "Consider keeping a mood journal to track patterns"
+                ];
+            } else if (totalScore <= 14) {
+                category = "Moderate Distress";
+                description = "You're experiencing several symptoms that are likely affecting your daily life. Professional support could be helpful.";
+                recommendations = [
+                    "Schedule an appointment with a mental health professional",
+                    "Practice stress-reduction techniques daily",
+                    "Establish a consistent sleep schedule",
+                    "Limit alcohol and caffeine intake"
+                ];
+            } else {
+                category = "Severe Distress";
+                description = "You're experiencing significant symptoms that are impacting your quality of life. Professional support is recommended.";
+                recommendations = [
+                    "Consult with a mental health professional as soon as possible",
+                    "Reach out to trusted friends or family for support",
+                    "Consider contacting a crisis helpline if needed",
+                    "Focus on basic self-care: nutrition, hydration, rest"
+                ];
+            }
+            
+            // Save assessment to user history
+            const assessment = {
+                date: new Date().toLocaleDateString(),
+                score: totalScore,
+                category: category
+            };
+            
+            if (!currentUser.mentalHealthAssessments) {
+                currentUser.mentalHealthAssessments = [];
+            }
+            
+            currentUser.mentalHealthAssessments.unshift(assessment);
+            updateLocalStorage();
+            
+            // Display results
+            document.getElementById('mentalHealthResults').style.display = 'block';
+            document.getElementById('mentalHealthResults').innerHTML = `
+                <div class="mental-health-result">
+                    <h3>Your Mental Health Assessment Results</h3>
+                    <div class="result-score">${totalScore}/56</div>
+                    <div class="result-category">${category}</div>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${(totalScore/56)*100}%"></div>
+                    </div>
+                    
+                    <p>${description}</p>
+                    
+                    <h4 style="margin-top: 1.5rem;">Recommendations:</h4>
+                    <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                        ${recommendations.map(rec => `<li>${rec}</li>`).join('')}
+                    </ul>
+                    
+                    <div style="margin-top: 2rem;">
+                        <button class="btn" onclick="findMentalHealthProfessionals()">
+                            <i class="fas fa-user-md"></i> Find Mental Health Professionals
+                        </button>
+                        <button class="btn btn-outline" onclick="saveMentalHealthResults()" style="margin-left: 1rem;">
+                            <i class="fas fa-save"></i> Save Results
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            // Scroll to results
+            document.getElementById('mentalHealthResults').scrollIntoView({ behavior: 'smooth' });
+            
+            // Update history display
+            document.getElementById('mentalHealthHistory').innerHTML = renderMentalHealthHistory();
+        }
+
+        function renderMentalHealthHistory() {
+            if (!currentUser.mentalHealthAssessments || currentUser.mentalHealthAssessments.length === 0) {
+                return '<p>No mental health assessments completed yet.</p>';
+            }
+            
+            // Create chart
+            let chartHtml = '<div class="mental-history-chart"><h4>Assessment History</h4><div class="chart-container">';
+            
+            // Show only the last 6 assessments for the chart
+            const recentAssessments = currentUser.mentalHealthAssessments.slice(0, 6);
+            
+            recentAssessments.forEach(assessment => {
+                const percentage = (assessment.score / 56) * 100;
+                chartHtml += `
+                    <div class="chart-bar" style="height: ${percentage}%" title="Score: ${assessment.score} - ${assessment.date}">
+                        <div class="chart-label">${assessment.score}</div>
+                    </div>
+                `;
+            });
+            
+            chartHtml += '</div><div style="display: flex; justify-content: space-between;">';
+            
+            recentAssessments.forEach(assessment => {
+                chartHtml += `<div class="chart-label">${assessment.date}</div>`;
+            });
+            
+            chartHtml += '</div></div>';
+            
+            // Create list
+            let listHtml = '<div style="margin-top: 1.5rem;"><h4>Previous Assessments</h4>';
+            
+            currentUser.mentalHealthAssessments.forEach(assessment => {
+                listHtml += `
+                    <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                        <p><strong>${assessment.date}</strong> - Score: ${assessment.score}/56 - ${assessment.category}</p>
+                    </div>
+                `;
+            });
+            
+            listHtml += '</div>';
+            
+            return chartHtml + listHtml;
+        }
+
+        function findMentalHealthProfessionals() {
+            const mentalHealthDoctors = db.doctors.filter(d => d.specialty === 'Psychiatrist' || d.specialty === 'Psychologist');
+            
+            if (mentalHealthDoctors.length > 0) {
+                let html = '<h3 style="margin-top: 2rem;">Recommended Mental Health Professionals:</h3><div class="doctor-list">';
+                
+                mentalHealthDoctors.forEach(doctor => {
+                    html += `
+                        <div class="doctor-card">
+                            <div class="doctor-avatar">
+                                ${doctor.name.split(' ').map(n => n[0]).join('')}
+                            </div>
+                            <div class="doctor-info">
+                                <h4>${doctor.name}</h4>
+                                <p class="doctor-specialty">${doctor.specialty}</p>
+                                <p class="doctor-distance">${doctor.location.city} • ${doctor.rating} ★</p>
+                            </div>
+                            <div class="doctor-actions">
+                                <button class="btn" onclick="bookAppointment(${doctor.id})">Book</button>
+                                <button class="btn btn-outline" onclick="viewDoctor(${doctor.id})">Profile</button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                document.getElementById('mentalHealthResults').insertAdjacentHTML('beforeend', html);
+            } else {
+                alert('No mental health professionals found in your area. Try our online consultation service.');
+            }
+        }
+
+        function saveMentalHealthResults() {
+            alert('Mental health assessment results saved to your profile');
+            navigate('dashboard');
+        }
+
+        // Placeholder functions for other features
+        function renderServicesPage() {
+            mainContent.innerHTML = `
+                <section class="features">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>Our Services</h2>
+                            <p>Hello Doctors provides comprehensive healthcare solutions through innovative technology</p>
+                        </div>
+                        
+                        <div class="features-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-file-medical"></i>
+                                </div>
+                                <h3>Medical Document Analysis</h3>
+                                <p>Our AI-powered system analyzes your medical reports, scans, and prescriptions to identify potential health issues and suggest appropriate treatments.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h3>AI Health Assistant</h3>
+                                <p>Chat with our intelligent assistant to get immediate health guidance, symptom checking, and personalized doctor recommendations.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <h3>Mental Health Analysis</h3>
+                                <p>Complete our validated mental health assessment to understand your emotional well-being and get personalized recommendations.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-female"></i>
+                                </div>
+                                <h3>Menstrual Health Tracking</h3>
+                                <p>Comprehensive cycle tracking with personalized insights and recommendations for better menstrual health management.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <h3>Doctor Appointments</h3>
+                                <p>Book in-person or virtual consultations with healthcare professionals based on your needs and location.</p>
+                            </div>
+                            
+                            <div class="feature-card">
+                                <div class="feature-icon">
+                                    <i class="fas fa-pills"></i>
+                                </div>
+                                <h3>Medication Management</h3>
+                                <p>Track your medications with reminders and get information about potential interactions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAboutPage() {
+            mainContent.innerHTML = `
+                <section class="features">
+                    <div class="container">
+                        <div class="section-title">
+                            <h2>About Hello Doctors</h2>
+                            <p>Learn more about our mission to make healthcare accessible to everyone</p>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h3>Our Mission</h3>
+                            <p>Hello Doctors was founded with the mission to democratize healthcare access through technology. We believe everyone deserves personalized, affordable healthcare guidance.</p>
+                            
+                            <h3 style="margin-top: 2rem;">Our Technology</h3>
+                            <p>We use advanced AI algorithms to analyze health data and provide accurate recommendations. Our platform is built with privacy and security as top priorities.</p>
+                            
+                            <h3 style="margin-top: 2rem;">Our Team</h3>
+                            <p>Our team consists of experienced healthcare professionals, data scientists, and software engineers working together to create the future of healthcare.</p>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAnalyzer() {
+            mainContent.innerHTML = `
+                <section class="dashboard">
+                    <div class="container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Health Document Analyzer</h2>
+                            <button class="btn btn-outline" onclick="navigate('dashboard')"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h3><i class="fas fa-upload"></i> Upload Medical Documents</h3>
+                            <p>Upload your medical reports, scans, or prescriptions for analysis. Our AI will provide insights and recommendations.</p>
+                            
+                            <div style="border: 2px dashed #ddd; padding: 2rem; text-align: center; margin: 2rem 0; border-radius: 10px;">
+                                <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                                <p>Drag and drop files here or</p>
+                                <button class="btn">Select Files</button>
+                            </div>
+                            
+                            <div style="margin-top: 2rem;">
+                                <button class="btn" onclick="analyzeDocuments()">Analyze Documents</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderChatbot() {
+            mainContent.innerHTML = `
+                <section class="dashboard">
+                    <div class="container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>AI Health Assistant</h2>
+                            <button class="btn btn-outline" onclick="navigate('dashboard')"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h3><i class="fas fa-robot"></i> Chat with our Health Assistant</h3>
+                            <p>Describe your symptoms or health concerns, and our AI assistant will provide guidance and recommendations.</p>
+                            
+                            <div class="chat-container">
+                                <div class="chat-header">
+                                    <h4>Health Assistant</h4>
+                                </div>
+                                <div class="chat-messages">
+                                    <div class="message bot-message">
+                                        Hello! I'm your health assistant. How can I help you today?
+                                    </div>
+                                </div>
+                                <div class="chat-input">
+                                    <input type="text" placeholder="Type your message here...">
+                                    <button><i class="fas fa-paper-plane"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderMensesTracker() {
+            mainContent.innerHTML = `
+                <section class="dashboard">
+                    <div class="container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Menstrual Cycle Tracker</h2>
+                            <button class="btn btn-outline" onclick="navigate('dashboard')"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h3><i class="fas fa-calendar-alt"></i> Track Your Cycle</h3>
+                            <p>Log your menstrual cycle data to get personalized insights and predictions.</p>
+                            
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                                <div>
+                                    <h4>Last Period Start</h4>
+                                    <input type="date" class="form-group" style="width: 100%;">
+                                </div>
+                                
+                                <div>
+                                    <h4>Cycle Length</h4>
+                                    <select class="form-group" style="width: 100%;">
+                                        <option>21 days</option>
+                                        <option>22 days</option>
+                                        <option>23 days</option>
+                                        <option>24 days</option>
+                                        <option>25 days</option>
+                                        <option>26 days</option>
+                                        <option>27 days</option>
+                                        <option>28 days (average)</option>
+                                        <option>29 days</option>
+                                        <option>30 days</option>
+                                        <option>31 days</option>
+                                        <option>32 days</option>
+                                        <option>33 days</option>
+                                        <option>34 days</option>
+                                        <option>35 days</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 2rem;">
+                                <h4>Current Symptoms</h4>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem;">
+                                    <button class="btn btn-outline" style="border-radius: 20px;">Cramps</button>
+                                    <button class="btn btn-outline" style="border-radius: 20px;">Bloating</button>
+                                    <button class="btn btn-outline" style="border-radius: 20px;">Headache</button>
+                                    <button class="btn btn-outline" style="border-radius: 20px;">Fatigue</button>
+                                    <button class="btn btn-outline" style="border-radius: 20px;">Mood swings</button>
+                                    <button class="btn btn-outline" style="border-radius: 20px;">Food cravings</button>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 2rem;">
+                                <button class="btn">Save Entry</button>
+                                <button class="btn btn-outline">View History</button>
+                            </div>
+                        </div>
+                        
+                        <div class="tool-card" style="margin-top: 2rem;">
+                            <h3><i class="fas fa-chart-line"></i> Cycle Predictions</h3>
+                            <p>Based on your data, your next period is predicted to start in 12 days.</p>
+                            <p>Your fertile window is estimated to be between 5-10 days from now.</p>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderAppointments() {
+            mainContent.innerHTML = `
+                <section class="dashboard">
+                    <div class="container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>My Appointments</h2>
+                            <button class="btn" onclick="bookNewAppointment()">Book New Appointment</button>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h3><i class="fas fa-calendar-check"></i> Upcoming Appointments</h3>
+                            
+                            ${currentUser.appointments && currentUser.appointments.length > 0 ? 
+                                currentUser.appointments.map(apt => `
+                                    <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                                        <h4>Appointment with Dr. ${apt.doctorName}</h4>
+                                        <p>Date: ${apt.date} at ${apt.time}</p>
+                                        <p>Reason: ${apt.reason}</p>
+                                        <button class="btn btn-outline">Reschedule</button>
+                                        <button class="btn btn-outline" style="background: #f8d7da; color: #721c24; border-color: #f5c6cb;">Cancel</button>
+                                    </div>
+                                `).join('') : 
+                                '<p>No upcoming appointments. Book your first appointment now!</p>'
+                            }
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function renderReviews() {
+            mainContent.innerHTML = `
+                <section class="dashboard">
+                    <div class="container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                            <h2>Doctor Reviews</h2>
+                            <button class="btn btn-outline" onclick="navigate('dashboard')"><i class="fas fa-arrow-left"></i> Back to Dashboard</button>
+                        </div>
+                        
+                        <div class="tool-card">
+                            <h3><i class="fas fa-star"></i> Rate Your Doctors</h3>
+                            <p>Share your experiences to help others find the right healthcare providers.</p>
+                            
+                            <div style="margin-top: 2rem;">
+                                <div class="review-card">
+                                    <div class="review-header">
+                                        <div class="review-user">
+                                            <i class="fas fa-user-md"></i>
+                                        </div>
+                                        <div class="review-info">
+                                            <h4>Dr. Sarah Smith</h4>
+                                            <div class="review-rating">★★★★★</div>
+                                            <div class="review-date">Reviewed on May 15, 2023</div>
+                                        </div>
+                                    </div>
+                                    <p>Excellent doctor! Very knowledgeable and caring. Took time to explain everything clearly.</p>
+                                </div>
+                                
+                                <div style="text-align: center; margin-top: 2rem;">
+                                    <button class="btn">Write a Review</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `;
+        }
+
+        function bookNewAppointment() {
+            alert('Redirecting to doctor selection...');
+        }
+
+        function analyzeDocuments() {
+            alert('Analyzing your documents. This may take a few moments...');
+            // Simulate analysis completion
+            setTimeout(() => {
+                alert('Analysis complete! Check your results.');
+            }, 2000);
+        }
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
